@@ -1,5 +1,9 @@
 # Backlog – Schlafplätzle-Website
 
+## Verpflichtende Geräteprüfung
+
+Vor jedem größeren Layout-, CSS- oder Seitenwechsel die Homepage auf 360 px, 390 px, 768 px und 1440 px Breite testen. Dabei darf kein horizontales Überlaufen entstehen. Die dauerhafte Prüfliste und die bisherigen Ergebnisse stehen in `DEVICE_TESTING.md`.
+
 ## Offen: Unterkunftsinformationen ergänzen
 
 Die Angaben liegen aktuell nicht vor. Bei der Modernisierung der Website nichts davon erfinden; die Inhalte erst ergänzen, wenn sie bestätigt wurden.
