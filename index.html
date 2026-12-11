@@ -426,8 +426,18 @@
     .price-notes { gap:8px 30px; }
 
     .around { padding-block:112px 118px; }
-    .nearby-grid { border-top:1px solid #bec8c1; }
+    .nearby-grid { grid-template-columns:repeat(4,1fr); border-top:1px solid #bec8c1; }
     .nearby-item { padding-top:30px; }
+    .tennis-note { margin:18px 0 0; padding-top:14px; border-top:1px solid #bec8c1; color:#586760; font-size:13px; }
+    .tennis-note strong { color:var(--coral); }
+    .excursion-heading { margin-top:58px; }
+    .excursion-heading h3 { margin-bottom:24px; font-size:36px; }
+    .excursion-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid #bec8c1; }
+    .excursion-card { min-height:220px; padding:24px 24px 20px 0; border-bottom:1px solid #bec8c1; }
+    .excursion-card + .excursion-card { padding-left:24px; border-left:1px solid #bec8c1; }
+    .excursion-card > span { display:block; margin-bottom:8px; color:var(--coral); font-size:12px; font-weight:800; text-transform:uppercase; }
+    .excursion-card h3 { margin-bottom:8px; font-size:24px; }
+    .excursion-card p { margin-bottom:0; color:#586760; font-size:14px; }
     .nearby-number { font-size:48px; }
     .nearby-item h3 { font-size:28px; }
 
@@ -453,6 +463,7 @@
       .intro-copy { border-left:0; border-top:1px solid var(--line); padding:24px 0 0; }
       .rooms,.prices,.around,.location { padding-block:82px; }
       .room-cards { margin-top:32px; }
+      .excursion-grid { grid-template-columns:1fr 1fr; }
       .room-card-image { height:250px; }
       .prices-grid { gap:32px; }
     }
@@ -471,6 +482,9 @@
       .price-row strong { font-size:20px; }
       .price-notes { display:grid; }
       .location-grid { gap:26px; }
+      .excursion-grid { grid-template-columns:1fr; }
+      .excursion-card,
+      .excursion-card + .excursion-card { min-height:auto; padding:20px 0; border-left:0; }
       .map-panel { min-height:220px; padding:0; }
     }
   </style>
@@ -587,17 +601,50 @@
           <article class="nearby-item">
             <span class="nearby-number">5 Min.</span>
             <h3>Freibad am Main</h3>
-            <p>Das Freibad mit kleiner Lokalität erreichst du in etwa fünf Minuten zu Fuß.</p>
+            <p>Im Sommer sind Sie in fünf Minuten zu Fuß im Freibad. Danach gibt es dort etwas zu essen und zu trinken.</p>
           </article>
           <article class="nearby-item">
             <span class="nearby-number">2 Min.</span>
             <h3>Fahrradverleih</h3>
-            <p>Ein Fahrradverleih ist nur wenige Gehminuten entfernt; laut Website sind auch E-Bikes möglich.</p>
+            <p>Räder und E-Bikes können Sie ganz in der Nähe leihen.</p>
           </article>
           <article class="nearby-item">
-            <span class="nearby-number">Vor Ort</span>
-            <h3>Tennis &amp; Radweg</h3>
-            <p>Tennisplätze und -halle sowie der Maintalradweg laden zu Bewegung und Ausflügen ein.</p>
+            <span class="nearby-number">Direkt</span>
+            <h3>Maintalradweg</h3>
+            <p>Der Radweg beginnt gleich bei uns. Sie können morgens losfahren und abends zurückkommen.</p>
+          </article>
+          <article class="nearby-item">
+            <span class="nearby-number">5 Min.</span>
+            <h3>Bahnhof</h3>
+            <p>Vom Bahnhof Karlstadt sind es nur 300 Meter. Sie kommen also bequem ohne Auto an.</p>
+          </article>
+        </div>
+        <p class="tennis-note"><strong>Tennis:</strong> Tennisplätze und eine Tennishalle gibt es ebenfalls in der Nähe.</p>
+
+        <div class="excursion-heading">
+          <p class="section-label">Ausflugsziele</p>
+          <h3>Mehr entdecken rund um Karlstadt</h3>
+        </div>
+        <div class="excursion-grid">
+          <article class="excursion-card">
+            <span>In Karlstadt</span>
+            <h3>Altstadt &amp; Museum</h3>
+            <p>Gotisches Rathaus, Stadtmauer, St. Andreas und das Stadtgeschichtliche Museum machen Karlstadt zu einem spannenden Rundgang.</p>
+          </article>
+          <article class="excursion-card">
+            <span>Aussichtspunkt</span>
+            <h3>terroir f</h3>
+            <p>Die Weinbergsanlage in Stetten liegt rund 130 Meter über dem Maintal und bietet weite Ausblicke über Karlstadt und die Region.</p>
+          </article>
+          <article class="excursion-card">
+            <span>Aktiv unterwegs</span>
+            <h3>Radtouren am Main</h3>
+            <p>MainRadweg, Werntal-Radweg, Maintal-Radweg und Fränkischer Marienweg verbinden Karlstadt mit der Umgebung.</p>
+          </article>
+          <article class="excursion-card">
+            <span>Tagesausflug</span>
+            <h3>Würzburg</h3>
+            <p>Mit der Bahn vom Karlstadter Bahnhof lassen sich Würzburg und seine Sehenswürdigkeiten als Tagesausflug erreichen.</p>
           </article>
         </div>
       </div>
