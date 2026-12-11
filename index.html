@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Das Schlafplätzle: ruhig wohnen in der Karlstadter Altstadt, nahe Main, Freibad und Maintalradweg.">
+  <meta name="theme-color" content="#f4f5ef">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Schlafplätzle | Ruhig wohnen in Karlstadt</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d302d;
+      --green: #214f43;
+      --green-light: #dce8df;
+      --coral: #c85f48;
+      --yellow: #f0c45e;
+      --paper: #f4f5ef;
+      --white: #fffefa;
+      --line: #d8ded8;
+      --serif: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+      --sans: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+
+    .draft-note {
+      padding: 8px 20px;
+      color: var(--ink);
+      background: var(--yellow);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .site-header { background: var(--paper); }
+    .header-inner {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--coral);
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1;
+    }
+    .brand-name { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.1; }
+    .brand-place { display: block; margin-top: 4px; color: #64736c; font-size: 10px; font-weight: 700; }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a { font-size: 14px; font-weight: 650; text-decoration: none; }
+    .nav a:hover, .footer-links a:hover { color: var(--coral); }
+    .nav .nav-cta {
+      padding: 11px 17px;
+      color: var(--white);
+      background: var(--green);
+    }
+    .nav .nav-cta:hover { color: var(--white); background: var(--coral); }
+
+    .hero {
+      position: relative;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      color: var(--white);
+      background: #39433d;
+      isolation: isolate;
+    }
+    .hero-photo, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-photo { z-index: -2; object-fit: cover; object-position: center 54%; }
+    .hero-shade { z-index: -1; background: rgba(15, 29, 26, .46); }
+    .hero-content { padding-block: 90px 74px; animation: arrive 700ms ease-out both; }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h1 { max-width: 760px; margin-bottom: 12px; font-size: 82px; line-height: .99; }
+    .hero-lede { max-width: 600px; margin-bottom: 29px; font-size: 21px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 19px;
+      border: 1px solid transparent;
+      background: var(--coral);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .button:hover { background: #a94735; }
+    .button-light { border-color: rgba(255,255,255,.8); background: transparent; }
+    .button-light:hover { color: var(--ink); background: var(--white); }
+    .quick-facts { background: var(--white); }
+    .quick-facts-inner {
+      min-height: 84px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+    .quick-fact {
+      padding: 14px 22px;
+      border-right: 1px solid var(--line);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .quick-fact:first-child { padding-left: 0; }
+    .quick-fact:last-child { padding-right: 0; border-right: 0; }
+
+    section { scroll-margin-top: 24px; }
+    .intro { padding-block: 112px 105px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 76px; align-items: start; }
+    .section-label { margin-bottom: 16px; color: var(--coral); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    h2 { margin-bottom: 20px; font-size: 54px; line-height: 1.08; }
+    .intro-copy { max-width: 490px; padding-top: 38px; color: #465650; font-size: 18px; }
+    .intro-copy p:last-child { margin-bottom: 0; }
+
+    .rooms { padding-block: 94px; background: var(--green-light); }
+    .rooms-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr); gap: 74px; align-items: center; }
+    .rooms-copy { max-width: 590px; }
+    .rooms-copy > p:not(.section-label) { color: #445750; }
+    .room-facts {
+      padding: 32px 35px;
+      background: var(--white);
+    }
+    .room-facts h3 { margin-bottom: 20px; font-size: 29px; }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 13px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .fact-row span:last-child { color: #68766f; text-align: right; }
+    .placeholder {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px dashed #c85f48;
+      color: #91412f;
+      background: #fff5ef;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .around { padding-block: 106px 112px; }
+    .around-heading { max-width: 700px; margin-bottom: 48px; }
+    .around-heading h2 { margin-bottom: 14px; }
+    .around-heading p:last-child { max-width: 590px; margin-bottom: 0; color: #52615b; }
+    .nearby-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .nearby-item { min-height: 200px; padding: 25px 28px 20px 0; border-bottom: 1px solid var(--line); }
+    .nearby-item + .nearby-item { padding-left: 28px; border-left: 1px solid var(--line); }
+    .nearby-number { display: block; margin-bottom: 10px; color: var(--coral); font-family: var(--serif); font-size: 43px; line-height: 1; }
+    .nearby-item h3 { margin-bottom: 8px; font-size: 25px; }
+    .nearby-item p { max-width: 300px; margin-bottom: 0; color: #586760; font-size: 14px; }
+
+    .contact { padding-block: 78px; color: var(--white); background: var(--green); }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+    .contact h2 { max-width: 630px; margin-bottom: 12px; }
+    .contact-copy { max-width: 620px; margin-bottom: 0; color: #e0e9e3; }
+    .contact .section-label { color: var(--yellow); }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .contact-details .placeholder { border-color: #e8ad9d; color: #fff3ef; background: rgba(255,255,255,.08); }
+    .contact .button { flex: 0 0 auto; color: var(--ink); background: var(--yellow); }
+    .contact .button:hover { background: var(--white); }
+    .site-footer { padding-block: 27px; background: #183b33; color: #e2e9e4; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-inner p { margin: 0; font-size: 12px; }
+    .footer-links { display: flex; gap: 22px; font-size: 12px; }
+    .footer-links a { text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 40px, 640px); }
+      .header-inner { min-height: 76px; flex-wrap: wrap; gap: 8px 20px; padding-block: 12px; }
+      .nav { width: 100%; justify-content: space-between; gap: 14px; }
+      .nav a { font-size: 13px; }
+      .nav .nav-cta { padding: 8px 12px; }
+      .hero { min-height: 590px; }
+      .hero-content { padding-block: 70px 58px; }
+      h1 { font-size: 62px; }
+      .hero-lede { font-size: 18px; }
+      .quick-facts-inner { grid-template-columns: 1fr; padding-block: 10px; }
+      .quick-fact, .quick-fact:first-child, .quick-fact:last-child { padding: 12px 0; border-right: 0; border-bottom: 1px solid var(--line); text-align: left; }
+      .quick-fact:last-child { border-bottom: 0; }
+      .intro { padding-block: 78px; }
+      .intro-grid, .rooms-grid { grid-template-columns: 1fr; gap: 22px; }
+      .intro-copy { padding-top: 0; }
+      h2 { font-size: 45px; }
+      .rooms { padding-block: 72px; }
+      .room-facts { padding: 26px 22px; }
+      .around { padding-block: 78px; }
+      .nearby-grid { grid-template-columns: 1fr; }
+      .nearby-item, .nearby-item + .nearby-item { min-height: auto; padding: 22px 0; border-left: 0; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      .contact { padding-block: 66px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand-name { font-size: 21px; }
+      .nav { flex-wrap: wrap; justify-content: flex-start; gap: 12px 20px; }
+      .hero { min-height: 540px; }
+      .hero-photo { object-position: 58% center; }
+      .hero-content { padding-block: 60px 48px; }
+      h1 { font-size: 49px; }
+      h2 { font-size: 39px; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 260px; }
+      .button { width: 100%; }
+      .footer-links { flex-wrap: wrap; gap: 10px 18px; }
+    }
+    :root { --ink:#172923; --forest:#1d493d; --sage:#dae5dc; --warm:#f6f4ec; --white:#fffefa; --coral:#cb674f; --gold:#edbf5a; --line:#d8ddd5; }
+    .room-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:42px; }
+    .room-card { min-height:220px; overflow:hidden; border:1px solid rgba(23,41,35,.12); background:var(--white); }
+    .room-card-image { width:100%; height:260px; object-fit:cover; }
+    .room-card-content { padding:32px; }
+    .room-card h3 { margin-bottom:10px; font-size:34px; }
+    .room-card p:last-child { max-width:520px; margin-bottom:0; color:#4b5d56; }
+    .room-direction { margin-bottom:16px; color:var(--coral); font-size:12px; font-weight:800; text-transform:uppercase; }
+    .room-note { margin:22px 0 0; font-size:14px; }
+    .prices { padding-block:112px; background:var(--white); }
+    .prices-grid { display:grid; grid-template-columns:minmax(260px,.7fr) minmax(480px,1.3fr); gap:80px; align-items:start; }
+    .price-table { border-top:1px solid var(--line); }
+    .price-head,.price-row { display:grid; grid-template-columns:1.5fr repeat(2,.75fr); align-items:center; }
+    .price-head { min-height:48px; color:#68766f; border-bottom:1px solid var(--line); font-size:12px; font-weight:800; text-transform:uppercase; }
+    .price-row { min-height:68px; border-bottom:1px solid var(--line); }
+    .price-row strong { font-family:var(--serif); font-size:24px; font-weight:500; }
+    .price-notes { display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:38px; padding-top:24px; border-top:1px solid var(--line); }
+    .price-notes p { margin:0; color:#586760; font-size:13px; }
+    .location { padding-block:112px; background:#e9ede5; }
+    .location-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:stretch; }
+    .location-grid h2 { max-width:480px; }
+    .location-grid p { color:#4b5d56; }
+    .text-link { display:inline-block; margin-top:10px; color:var(--coral); font-weight:800; text-decoration:none; }
+    .map-panel { position:relative; min-height:300px; overflow:hidden; color:var(--white); background:#bdcbbb; text-decoration:none; }
+    .map-frame { width:100%; height:100%; min-height:300px; border:0; }
+    .map-panel-link { position:absolute; right:18px; bottom:18px; left:18px; display:flex; flex-direction:column; padding:16px 18px; color:var(--white); background:rgba(24,49,42,.92); text-decoration:none; }
+    .map-panel-link span { margin-bottom:2px; color:var(--gold); font-size:11px; font-weight:800; text-transform:uppercase; }
+    .map-panel-link strong { font-family:var(--serif); font-size:22px; font-weight:500; }
+    .contact-actions { display:flex; flex-direction:column; gap:10px; flex:0 0 auto; }
+    @media (max-width:800px) { .room-cards,.location-grid,.prices-grid { grid-template-columns:1fr; } .room-cards { gap:12px; } .room-card { min-height:auto; } .prices-grid { gap:34px; } .location-grid { gap:34px; } .map-panel { min-height:240px; } }
+    @media (max-width:480px) { .price-head,.price-row { grid-template-columns:1.35fr repeat(2,.65fr); } .price-head { font-size:10px; } .price-row { font-size:13px; } .price-row strong { font-size:20px; } }
+    body { background:var(--warm); }
+    .wrap { width:min(1180px, calc(100% - 64px)); }
+    .draft-note { display:none; }
+    .site-header { position:absolute; z-index:20; top:0; left:0; width:100%; color:var(--white); background:linear-gradient(180deg, rgba(12,26,22,.76), rgba(12,26,22,0)); }
+    .header-inner { min-height:94px; }
+    .brand, .nav a { color:var(--white); }
+    .brand-mark { width:46px; height:46px; border-radius:50%; background:var(--coral); }
+    .brand-place { color:rgba(255,255,255,.76); }
+    .nav .nav-cta { border:1px solid rgba(255,255,255,.48); background:rgba(255,255,255,.08); }
+    .nav .nav-cta:hover { border-color:var(--gold); background:var(--gold); color:var(--ink); }
+    .hero { min-height:720px; align-items:flex-end; background:#27352f; }
+    .hero-photo { object-position:center 56%; }
+    .hero-shade { background:linear-gradient(90deg, rgba(10,25,21,.68), rgba(10,25,21,.20)); }
+    .hero-content { width:100%; padding-block:190px 86px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--gold); }
+    .eyebrow::before { content:""; width:38px; height:1px; background:currentColor; }
+    h1 { max-width:850px; font-size:clamp(68px,8vw,112px); line-height:.88; letter-spacing:0; }
+    .hero-lede { max-width:560px; margin-top:24px; font-size:clamp(20px,2vw,27px); line-height:1.35; }
+    .hero-actions { margin-top:34px; }
+    .button { min-height:54px; border-radius:2px; padding-inline:22px; }
+    .button-light { backdrop-filter:blur(8px); }
+    .quick-facts { border-bottom:1px solid var(--line); }
+    .quick-facts-inner { min-height:92px; }
+    .quick-fact { border-right-color:var(--line); }
+    .intro { padding-block:132px 124px; }
+    .intro-grid { grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr); gap:100px; }
+    h2 { font-size:clamp(46px,5vw,68px); line-height:1.02; }
+    .section-label { color:var(--coral); }
+    .intro-copy { max-width:520px; padding-top:54px; color:#4b5d56; }
+    .rooms { padding-block:112px; background:var(--sage); }
+    .rooms-grid { grid-template-columns:minmax(0,1fr) minmax(360px,.65fr); gap:70px; }
+    .room-facts { padding:38px 40px; border-top:5px solid var(--coral); }
+    .fact-row { min-height:58px; align-items:center; }
+    .around { padding-block:124px 132px; }
+    .around-heading { margin-bottom:58px; }
+    .nearby-item { min-height:230px; }
+    .nearby-number { color:var(--coral); }
+    .contact { padding-block:82px; background:var(--forest); }
+    .contact-inner { gap:64px; }
+    .contact h2 { max-width:720px; }
+    .contact-details { gap:26px; }
+    .contact-details a { color:var(--white); text-decoration-thickness:1px; text-underline-offset:4px; }
+    .site-footer { background:#122f27; }
+    @media (max-width:800px) {
+      .wrap { width:calc(100% - 40px); }
+      .header-inner { min-height:76px; }
+      .brand-mark { width:40px; height:40px; }
+      .nav { width:auto; }
+      .nav a:not(.nav-cta) { display:none; }
+      .nav .nav-cta { padding:9px 12px; }
+      .hero { min-height:620px; }
+      .hero-content { padding-block:170px 64px; }
+      h1 { font-size:clamp(62px,16vw,82px); }
+      .hero-lede { font-size:20px; }
+      .hero-shade { background:linear-gradient(90deg, rgba(10,25,21,.72), rgba(10,25,21,.25)); }
+      .intro,.around { padding-block:82px; }
+      .intro-grid { gap:22px; }
+      .intro-copy { padding-top:0; }
+      .rooms { padding-block:82px; }
+      .rooms-grid { gap:34px; }
+      .nearby-item { min-height:auto; }
+      .contact-inner { gap:30px; }
+    }
+    @media (max-width:480px) {
+      .wrap { width:calc(100% - 32px); }
+      .brand-place { display:none; }
+      .hero { min-height:570px; }
+      .hero-content { padding-block:150px 48px; }
+      h1 { font-size:56px; }
+      .hero-actions { max-width:none; }
+      .hero-actions .button { max-width:260px; }
+      .quick-facts-inner { align-items:stretch; }
+      h2 { font-size:40px; }
+      .room-facts { padding:28px 22px; }
+    }
+
+    /* Design refresh */
+    :root {
+      --paper: #f7f6ef;
+      --warm: #f7f6ef;
+      --ink: #18312a;
+      --serif: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+      --sans: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+    }
+    body { line-height: 1.7; }
+    h1, h2, h3, .brand-name, .nearby-number, .price-row strong, .map-panel strong {
+      font-family: var(--sans);
+      letter-spacing: 0;
+    }
+    h1, h2, h3 { font-weight: 700; }
+    h2 { max-width:760px; }
+    .wrap { width:min(1120px, calc(100% - 56px)); }
+    .site-header { backdrop-filter:blur(12px); }
+    .header-inner { min-height:88px; }
+    .brand-mark { border:1px solid rgba(255,255,255,.24); }
+    .brand-name { font-size:26px; }
+    .brand-place { font-size:9px; letter-spacing:.16em; }
+    .nav { gap:26px; }
+    .nav a { position:relative; }
+    .nav a:not(.nav-cta)::after { content:""; position:absolute; left:0; right:100%; bottom:-7px; height:1px; background:var(--gold); transition:right 180ms ease; }
+    .nav a:not(.nav-cta):hover::after { right:0; }
+    .nav .nav-cta { border-radius:2px; }
+
+    .hero { min-height:680px; }
+    .hero-photo { transform:scale(1.01); }
+    .hero-shade { background:linear-gradient(90deg, rgba(9,28,22,.78) 0%, rgba(9,28,22,.40) 58%, rgba(9,28,22,.10) 100%); }
+    .hero-content { padding-block:170px 78px; }
+    .eyebrow { margin-bottom:20px; letter-spacing:.13em; }
+    h1 { margin-bottom:18px; font-size:clamp(68px,7vw,96px); line-height:.96; font-weight:700; }
+    .hero-lede { max-width:520px; font-family:var(--sans); }
+    .hero-actions { gap:10px; }
+    .button { border-radius:3px; font-family:var(--sans); }
+
+    .quick-fact { font-family:var(--sans); }
+    .intro { padding-block:120px 112px; }
+    .intro-grid { align-items:center; }
+    .intro-copy { border-left:1px solid var(--line); padding:8px 0 8px 38px; }
+    .section-label { letter-spacing:.14em; }
+
+    .rooms { padding-block:104px; }
+    .room-cards { gap:24px; }
+    .room-card { border:0; border-radius:4px; box-shadow:0 18px 50px rgba(23,41,35,.07); transition:transform 200ms ease, box-shadow 200ms ease; }
+    .room-card:hover { transform:translateY(-4px); box-shadow:0 24px 58px rgba(23,41,35,.12); }
+    .room-card-image { height:300px; }
+    .room-card-content { padding:30px 32px 34px; }
+    .room-direction { margin-bottom:8px; letter-spacing:.12em; }
+    .room-card h3 { font-size:30px; }
+    .room-card p:last-child { line-height:1.65; }
+
+    h2 { font-size:clamp(44px,4.6vw,62px); line-height:1.05; }
+    .nearby-item h3 { font-size:24px; }
+    .nearby-number { font-size:40px; font-weight:700; }
+    .price-row strong { font-size:22px; }
+
+    .prices { padding-block:104px; }
+    .prices-grid { align-items:center; }
+    .price-table { overflow:hidden; border:1px solid var(--line); border-radius:4px; }
+    .price-head { background:#edf1ea; }
+    .price-head,.price-row { padding-inline:24px; }
+    .price-row strong { color:var(--forest); }
+    .price-notes { gap:8px 30px; }
+
+    .around { padding-block:112px 118px; }
+    .nearby-grid { border-top:1px solid #bec8c1; }
+    .nearby-item { padding-top:30px; }
+    .nearby-number { font-size:48px; }
+    .nearby-item h3 { font-size:28px; }
+
+    .location { background:#ebece3; }
+    .location-grid { align-items:center; }
+    .map-panel { border-radius:4px; box-shadow:0 18px 50px rgba(23,41,35,.09); }
+    .contact { background:var(--forest); }
+    .contact-details { gap:18px 28px; }
+    .contact-details a { font-weight:700; }
+    .contact-actions .button-light { border-color:rgba(255,255,255,.5); color:var(--white); }
+    .contact-actions .button-light:hover { color:var(--ink); }
+
+    @media (max-width:800px) {
+      .wrap { width:calc(100% - 40px); }
+      .header-inner { min-height:76px; }
+      .nav { width:auto; }
+      .nav a:not(.nav-cta) { display:none; }
+      .hero { min-height:620px; }
+      .hero-content { padding-block:150px 58px; }
+      h1 { font-size:clamp(64px,16vw,86px); }
+      .hero-lede { font-size:20px; }
+      .intro { padding-block:82px; }
+      .intro-copy { border-left:0; border-top:1px solid var(--line); padding:24px 0 0; }
+      .rooms,.prices,.around,.location { padding-block:82px; }
+      .room-cards { margin-top:32px; }
+      .room-card-image { height:250px; }
+      .prices-grid { gap:32px; }
+    }
+    @media (max-width:480px) {
+      .wrap { width:calc(100% - 32px); }
+      .hero { min-height:560px; }
+      .hero-content { padding-block:142px 44px; }
+      h1 { font-size:54px; line-height:.92; }
+      .hero-lede { max-width:310px; }
+      .hero-actions { align-items:flex-start; }
+      .hero-actions .button { width:auto; max-width:none; }
+      h2 { font-size:40px; }
+      .room-card-image { height:220px; }
+      .room-card-content { padding:24px 22px 28px; }
+      .price-head,.price-row { padding-inline:12px; }
+      .price-row strong { font-size:20px; }
+      .price-notes { display:grid; }
+      .location-grid { gap:26px; }
+      .map-panel { min-height:220px; padding:0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#start" aria-label="Schlafplätzle, zur Startseite">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          <span class="brand-name">Schlafplätzle</span>
+          <span class="brand-place">KARLSTADT AM MAIN</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#zimmer">Zimmer</a>
+        <a href="#preise">Preise</a>
+        <a href="#umgebung">Umgebung</a>
+        <a class="nav-cta" href="#kontakt">Anfrage</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start" aria-labelledby="hero-title">
+      <img class="hero-photo" src="https://www.schlafplaetzle.de/img/picture1_large.jpg" alt="Blick in ein Zimmer des Schlafplätzle" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Fremdenzimmer · Karlstadt am Main</p>
+        <h1 id="hero-title">Schlafplätzle</h1>
+        <p class="hero-lede">Ruhig wohnen. Mitten in der Karlstadter Altstadt.</p>
+        <div class="hero-actions">
+          <a class="button" href="#zimmer">Zimmer entdecken</a>
+          <a class="button button-light" href="#umgebung">Lage ansehen</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-facts" aria-label="Auf einen Blick">
+      <div class="wrap quick-facts-inner">
+        <div class="quick-fact">Ruhige Altstadtlage</div>
+        <div class="quick-fact">Nah am Main und am Maintalradweg</div>
+        <div class="quick-fact">Saniertes Haus aus den 1950er-Jahren</div>
+      </div>
+    </div>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap intro-grid">
+        <div>
+          <p class="section-label">Ankommen in Karlstadt</p>
+          <h2 id="intro-title">Karlstadt erleben. Abends ganz in Ruhe ankommen.</h2>
+        </div>
+        <div class="intro-copy">
+          <p>Das Schlafplätzle liegt ruhig im Herzen der Altstadt. Von hier sind Lokale, Lebensmittelgeschäfte, Bäckereien und Veranstaltungen bequem zu Fuß erreichbar.</p>
+          <p>Ein entspannter Ausgangspunkt, um Karlstadt und die Umgebung am Main zu entdecken.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms" id="zimmer" aria-labelledby="rooms-title">
+      <div class="wrap">
+        <p class="section-label">Zimmerkategorien</p>
+        <h2 id="rooms-title">Zwei ruhige Zimmer im Erdgeschoss.</h2>
+        <div class="room-cards">
+          <article class="room-card">
+            <img class="room-card-image" src="https://www.schlafplaetzle.de/img/picture2_large.jpg" alt="Zimmeransicht des Schlafplätzle" loading="lazy">
+            <div class="room-card-content">
+              <p class="room-direction">Nordseite</p>
+              <h3>Zimmer Nord</h3>
+              <p>Ein ruhiges Zimmer in der Altstadtlage mit TV und Geschirr. Wasserkocher und Mikro/Backkombination sind vorhanden.</p>
+            </div>
+          </article>
+          <article class="room-card">
+            <img class="room-card-image" src="https://www.schlafplaetzle.de/img/picture3_large.jpg" alt="Weitere Zimmeransicht des Schlafplätzle" loading="lazy">
+            <div class="room-card-content">
+              <p class="room-direction">Ostseite</p>
+              <h3>Zimmer Ost</h3>
+              <p>Ein ruhiges Zimmer in der Altstadtlage mit TV und Geschirr. Wasserkocher und Mikro/Backkombination sind vorhanden.</p>
+            </div>
+          </article>
+        </div>
+        <p class="room-note">Gemeinsames Bad oder auf Wunsch separat möglich.</p>
+      </div>
+    </section>
+
+    <section class="prices" id="preise" aria-labelledby="prices-title">
+      <div class="wrap prices-grid">
+        <div>
+          <p class="section-label">Preise</p>
+          <h2 id="prices-title">Transparente Preise pro Nacht.</h2>
+        </div>
+        <div class="price-table">
+          <div class="price-head"><span>Zeitraum</span><span>Einzelzimmer</span><span>Doppelzimmer</span></div>
+          <div class="price-row"><span>01. Jan. – 31. März</span><strong>70 €</strong><strong>80 €</strong></div>
+          <div class="price-row"><span>01. April – 30. Sept.</span><strong>75 €</strong><strong>90 €</strong></div>
+          <div class="price-row"><span>01. Okt. – 31. Dez.</span><strong>70 €</strong><strong>80 €</strong></div>
+        </div>
+      </div>
+      <div class="wrap price-notes">
+        <p>Bettwäsche und Endreinigung inklusive.</p>
+        <p>Kinder im Bett der Eltern frei; Kinderreisebett kostenfrei möglich.</p>
+        <p>Stornierung bis 10 Tage vor Anreise kostenlos. Danach 80 % vom Übernachtungspreis.</p>
+      </div>
+    </section>
+
+    <section class="around" id="umgebung" aria-labelledby="around-title">
+      <div class="wrap">
+        <div class="around-heading">
+          <p class="section-label">Draußen unterwegs</p>
+          <h2 id="around-title">Alles nah. Der Main gleich ums Eck.</h2>
+          <p>Ob ein Sprung ins Wasser, eine Runde auf dem Rad oder ein Spaziergang durch die Altstadt: Viele Wege beginnen direkt vor der Tür.</p>
+        </div>
+        <div class="nearby-grid">
+          <article class="nearby-item">
+            <span class="nearby-number">5 Min.</span>
+            <h3>Freibad am Main</h3>
+            <p>Das Freibad mit kleiner Lokalität erreichst du in etwa fünf Minuten zu Fuß.</p>
+          </article>
+          <article class="nearby-item">
+            <span class="nearby-number">2 Min.</span>
+            <h3>Fahrradverleih</h3>
+            <p>Ein Fahrradverleih ist nur wenige Gehminuten entfernt; laut Website sind auch E-Bikes möglich.</p>
+          </article>
+          <article class="nearby-item">
+            <span class="nearby-number">Vor Ort</span>
+            <h3>Tennis &amp; Radweg</h3>
+            <p>Tennisplätze und -halle sowie der Maintalradweg laden zu Bewegung und Ausflügen ein.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location" id="lage" aria-labelledby="location-title">
+      <div class="wrap location-grid">
+        <div>
+          <p class="section-label">Anreise</p>
+          <h2 id="location-title">Im Herzen von Karlstadt.</h2>
+          <p>Obere Viehmarktstraße 16<br>97753 Karlstadt am Main</p>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Obere+Viehmarktstraße+16+97753+Karlstadt" target="_blank" rel="noopener">In Karten öffnen →</a>
+        </div>
+        <div class="map-panel">
+          <iframe class="map-frame" title="Karte: Obere Viehmarktstraße 16, Karlstadt am Main" src="https://www.openstreetmap.org/export/embed.html?bbox=9.7620%2C49.9585%2C9.7702%2C49.9625&amp;layer=mapnik&amp;marker=49.9604670%2C9.7661218" loading="lazy"></iframe>
+          <a class="map-panel-link" href="https://www.google.com/maps/search/?api=1&query=Obere+Viehmarktstraße+16+97753+Karlstadt" target="_blank" rel="noopener" aria-label="Schlafplätzle auf Google Maps öffnen">
+            <span>Karlstadt</span>
+            <strong>Obere Viehmarktstraße 16</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <p class="section-label">Anfrage</p>
+          <h2 id="contact-title">Wann dürfen wir Sie begrüßen?</h2>
+          <div class="contact-details">
+            <a href="tel:+499353996134">+49 9353 996134</a>
+            <a href="mailto:susanne.lippert@gmx.de">susanne.lippert@gmx.de</a>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <a class="button" href="mailto:susanne.lippert@gmx.de?subject=Anfrage%20Schlafplätzle">E-Mail schreiben</a>
+          <a class="button button-light" href="https://www.booking.com/hotel/de/schlafplatzle.de.html" target="_blank" rel="noopener">Verfügbarkeit prüfen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Schlafplätzle · Karlstadt am Main</p>
+      <div class="footer-links">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
