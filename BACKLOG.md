@@ -14,16 +14,17 @@ Noch zu klären:
 - Aktuelle Preise und was im Preis enthalten ist
 - Buchungsweg und Buchungsbedingungen
 - Kontaktdaten
-- Anreise- und Parkinformationen
-- Check-in-Zeiten und fehlende Rezeption
-- Kostenloser Bahnhof-Abholservice, WLAN und Fahrradstellplatz
-- Aktuelle Portalbewertungen mit Bewertungsanzahl und Abrufdatum
+- Parkmöglichkeiten und Haustiere bei der Betreiberin bestätigen
+- Fehlende Rezeption bestätigen
+- Kostenlosen Bahnhof-Abholservice, WLAN-Kosten und Fahrradstellplatz bestätigen
+- Portalbewertung und Bewertungsanzahl regelmäßig anhand der verlinkten Quelle aktualisieren
 
 ## Offen: Rechtliche Angaben und Datenschutz prüfen
 
 Für Impressum und Datenschutzerklärung liegen noch nicht alle rechtlich relevanten Angaben vor.
 
 Noch zu klären:
+- Impressum und Datenschutzerklärung vor Veröffentlichung fachlich oder mit einem geeigneten Generator gegenprüfen
 - Vertretungsberechtigte Person, falls gewünscht oder rechtlich erforderlich
 - Umsatzsteuerstatus
 - Zuständige Aufsichtsbehörde für den Gewerbebetrieb
