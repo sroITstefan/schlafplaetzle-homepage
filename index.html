@@ -8,6 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Schlafplätzle | Fremdenzimmer in Karlstadt</title>
   <style>
+    @font-face { font-family:"Source Sans 3"; font-style:normal; font-weight:400 800; font-display:swap; src:url("fonts/source-sans-3-latin.woff2") format("woff2"); }
     :root {
       color-scheme: light;
       --ink: #1d302d;
@@ -18,8 +19,8 @@
       --paper: #f4f5ef;
       --white: #fffefa;
       --line: #d8ded8;
-      --serif: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
-      --sans: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+      --serif: "Source Sans 3", "Aptos", "Segoe UI", sans-serif;
+      --sans: "Source Sans 3", "Aptos", "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -264,9 +265,10 @@
     .room-direction { margin-bottom:16px; color:var(--coral); font-size:12px; font-weight:800; text-transform:uppercase; }
     .room-note { margin:22px 0 0; font-size:14px; }
     .photo-heading { margin:48px 0 20px; font-size:28px; }
-    .photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .photo-grid img { width:100%; aspect-ratio:4 / 3; object-fit:cover; }
+    .photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:1fr; gap:12px; }
+    .photo-grid img { width:100%; height:100%; min-height:0; aspect-ratio:4 / 3; object-fit:cover; }
     .photo-grid .photo-portrait { object-fit:contain; background:#e9ede5; }
+    .photo-grid .photo-feature { grid-row:span 2; height:100%; aspect-ratio:auto; }
     .prices { padding-block:112px; background:var(--white); }
     .prices-grid { display:grid; grid-template-columns:minmax(260px,.7fr) minmax(480px,1.3fr); gap:80px; align-items:start; }
     .price-table { border-top:1px solid var(--line); }
@@ -371,8 +373,8 @@
       --paper: #f7f6ef;
       --warm: #f7f6ef;
       --ink: #18312a;
-      --serif: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
-      --sans: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+      --serif: "Source Sans 3", "Aptos", "Segoe UI", sans-serif;
+      --sans: "Source Sans 3", "Aptos", "Segoe UI", sans-serif;
     }
     body { line-height: 1.7; }
     h1, h2, h3, .brand-name, .nearby-number, .price-row strong, .map-panel strong {
@@ -408,6 +410,7 @@
     .intro-grid { align-items:center; }
     .intro-copy { border-left:1px solid var(--line); padding:8px 0 8px 38px; }
     .section-label { letter-spacing:.14em; }
+    .section-label, .room-direction, .text-link { color:#8b382a; }
 
     .rooms { padding-block:104px; }
     .room-cards { gap:24px; }
@@ -428,22 +431,20 @@
     .prices-grid { align-items:center; }
     .prices h2 { font-size:48px; }
     .price-table { overflow:hidden; border:1px solid var(--line); border-radius:4px; }
-    .price-head { background:#edf1ea; }
+    .price-head { color:#4b5d56; background:#edf1ea; }
     .price-head,.price-row { padding-inline:24px; }
     .price-row strong { color:var(--forest); }
     .price-notes { gap:16px 30px; }
 
     .around { padding-block:112px 118px; }
-    .nearby-grid { grid-template-columns:repeat(3,1fr); border-top:1px solid #bec8c1; }
+    .nearby-grid { grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid #bec8c1; }
     .nearby-item { padding-top:30px; }
-    .tennis-note { margin:18px 0 0; padding-top:14px; border-top:1px solid #bec8c1; color:#586760; font-size:13px; }
-    .tennis-note strong { color:var(--coral); }
     .excursion-heading { margin-top:58px; }
     .excursion-heading h3 { margin-bottom:24px; font-size:36px; }
     .excursion-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid #bec8c1; }
     .excursion-card { min-height:220px; padding:24px 24px 20px 0; border-bottom:1px solid #bec8c1; }
     .excursion-card + .excursion-card { padding-left:24px; border-left:1px solid #bec8c1; }
-    .excursion-card > span { display:block; margin-bottom:8px; color:var(--coral); font-size:12px; font-weight:800; text-transform:uppercase; }
+    .excursion-card > span { display:block; margin-bottom:8px; color:#8b382a; font-size:12px; font-weight:800; text-transform:uppercase; }
     .excursion-card h3 { margin-bottom:8px; font-size:24px; }
     .excursion-card p { margin-bottom:0; color:#586760; font-size:14px; }
     .nearby-number { font-size:48px; }
@@ -460,6 +461,10 @@
     .contact-actions .button-light { border-color:rgba(255,255,255,.5); color:var(--white); background:transparent; }
     .contact-actions .button-light:hover { color:var(--ink); background:var(--white); }
 
+    @media (min-width:801px) and (max-width:1100px) {
+      .nearby-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .nearby-item:nth-child(odd) { padding-left:0; border-left:0; }
+    }
     @media (max-width:800px) {
       .wrap { width:calc(100% - 40px); }
       .header-inner { min-height:76px; }
@@ -479,6 +484,9 @@
       .intro-copy { border-left:0; border-top:1px solid var(--line); padding:24px 0 0; }
       .rooms,.prices,.around,.location { padding-block:82px; }
       .room-cards { margin-top:32px; }
+      .photo-grid { grid-auto-rows:auto; }
+      .photo-grid img { height:auto; }
+      .photo-grid .photo-feature { grid-column:1 / -1; grid-row:auto; height:auto; aspect-ratio:4 / 5; }
       .excursion-grid { grid-template-columns:1fr 1fr; }
       .room-card-image { height:250px; }
       .prices-grid { gap:32px; }
@@ -500,7 +508,7 @@
       .room-card-image { height:220px; }
       .room-card-content { padding:24px 22px 28px; }
       .price-head,.price-row { grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,.65fr)); column-gap:8px; padding-inline:12px; }
-      .price-head { padding-block:10px; }
+      .price-head { padding-block:10px; font-size:12px; }
       .price-row strong { font-size:20px; }
       .price-notes { display:grid; }
       .location-grid { gap:26px; }
@@ -592,12 +600,11 @@
         <p class="room-note"><strong>Bad:</strong> Die Zimmer nutzen in der Regel ein gemeinsames Bad. Auf Wunsch ist ein separates Bad möglich. Bitte sprechen Sie uns bei Ihrer Anfrage darauf an.</p>
         <h3 class="photo-heading">Einblicke ins Schlafplätzle</h3>
         <div class="photo-grid">
-          <img class="photo-portrait" src="bilder/hausansicht.jpg" alt="Außenansicht des Schlafplätzle in der Altstadt" loading="lazy">
+          <img class="photo-portrait photo-feature" src="bilder/hausansicht.jpg" alt="Außenansicht des Schlafplätzle in der Altstadt" loading="lazy">
           <img src="bilder/badezimmer-gesamtansicht.jpg" alt="Badezimmer mit Waschbecken, Dusche und WC" loading="lazy">
           <img src="bilder/zimmerdetail-lampe-spiegel.jpg" alt="Zimmerdetail mit Spiegel und beleuchteter Tischlampe" loading="lazy">
           <img src="bilder/geschirr-und-besteck.jpg" alt="Geschirr und Besteck im Schrank" loading="lazy">
           <img src="bilder/handtuecher-am-fenster.jpg" alt="Zusammengelegte Handtücher am Fenster" loading="lazy">
-          <img src="bilder/badezimmer-dusche.jpg" alt="Waschbecken und Dusche im Badezimmer" loading="lazy">
         </div>
       </div>
     </section>
@@ -645,8 +652,12 @@
             <h3>Essen &amp; Trinken</h3>
             <p>In der Karlstadter Altstadt laden Lokale zum Essen und Trinken ein. Sie sind bequem zu Fuß erreichbar.</p>
           </article>
+          <article class="nearby-item">
+            <span class="nearby-number">Sport</span>
+            <h3>Tennis</h3>
+            <p>Tennisplätze und eine Tennishalle gibt es ebenfalls in der Nähe.</p>
+          </article>
         </div>
-        <p class="tennis-note"><strong>Tennis:</strong> Tennisplätze und eine Tennishalle gibt es ebenfalls in der Nähe.</p>
 
         <div class="excursion-heading">
           <p class="section-label">Ausflugsziele</p>
@@ -708,7 +719,7 @@
             <a href="mailto:info@schlafplaetzle.de">info@schlafplaetzle.de</a>
           </div>
         </div>
-        <img class="contact-photo" src="bilder/schluesselanhaenger.jpg" alt="Schlüssel mit Schlafplätzle-Anhänger" loading="lazy">
+        <img class="contact-photo" src="bilder/altstadtgasse.jpg" alt="Altstadtgasse mit einer Bank im Abendlicht" loading="lazy">
         <div class="contact-actions">
           <a class="button" href="mailto:info@schlafplaetzle.de?subject=Anfrage%20Schlafpl%C3%A4tzle">Direkt per E-Mail anfragen</a>
           <a class="button button-light" href="https://www.booking.com/hotel/de/schlafplatzle.de.html" target="_blank" rel="noopener">Über Booking.com buchen</a>
