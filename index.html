@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Das Schlafplätzle: ruhig wohnen in der Karlstadter Altstadt, nahe Main, Freibad und Maintalradweg.">
+  <meta name="description" content="Fremdenzimmer Schlafplätzle: ruhig wohnen in der Karlstadter Altstadt, nahe Main und Maintalradweg. Jetzt direkt anfragen.">
   <meta name="theme-color" content="#f4f5ef">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Schlafplätzle | Ruhig wohnen in Karlstadt</title>
+  <title>Schlafplätzle | Fremdenzimmer in Karlstadt</title>
   <style>
     :root {
       color-scheme: light;
@@ -261,6 +261,10 @@
     .room-card p:last-child { max-width:520px; margin-bottom:0; color:#4b5d56; }
     .room-direction { margin-bottom:16px; color:var(--coral); font-size:12px; font-weight:800; text-transform:uppercase; }
     .room-note { margin:22px 0 0; font-size:14px; }
+    .photo-heading { margin:48px 0 20px; font-size:28px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .photo-grid img { width:100%; aspect-ratio:4 / 3; object-fit:cover; }
+    .photo-grid .photo-portrait { object-fit:contain; background:#e9ede5; }
     .prices { padding-block:112px; background:var(--white); }
     .prices-grid { display:grid; grid-template-columns:minmax(260px,.7fr) minmax(480px,1.3fr); gap:80px; align-items:start; }
     .price-table { border-top:1px solid var(--line); }
@@ -268,7 +272,7 @@
     .price-head { min-height:48px; color:#68766f; border-bottom:1px solid var(--line); font-size:12px; font-weight:800; text-transform:uppercase; }
     .price-row { min-height:68px; border-bottom:1px solid var(--line); }
     .price-row strong { font-family:var(--serif); font-size:24px; font-weight:500; }
-    .price-notes { display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:38px; padding-top:24px; border-top:1px solid var(--line); }
+    .price-notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 30px; margin-top:38px; padding-top:24px; border-top:1px solid var(--line); }
     .price-notes p { margin:0; color:#586760; font-size:13px; }
     .location { padding-block:112px; background:#e9ede5; }
     .location-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:stretch; }
@@ -281,7 +285,7 @@
     .map-panel-link span { margin-bottom:2px; color:var(--gold); font-size:11px; font-weight:800; text-transform:uppercase; }
     .map-panel-link strong { font-family:var(--serif); font-size:22px; font-weight:500; }
     .contact-actions { display:flex; flex-direction:column; gap:10px; flex:0 0 auto; }
-    @media (max-width:800px) { .room-cards,.location-grid,.prices-grid { grid-template-columns:1fr; } .room-cards { gap:12px; } .room-card { min-height:auto; } .prices-grid { gap:34px; } .location-grid { gap:34px; } .map-panel { min-height:240px; } }
+    @media (max-width:800px) { .room-cards,.location-grid,.prices-grid { grid-template-columns:1fr; } .room-cards { gap:12px; } .room-card { min-height:auto; } .photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .prices-grid { gap:34px; } .location-grid { gap:34px; } .map-panel { min-height:240px; } }
     @media (max-width:480px) { .price-head,.price-row { grid-template-columns:1.35fr repeat(2,.65fr); } .price-head { font-size:10px; } .price-row { font-size:13px; } .price-row strong { font-size:20px; } }
     body { background:var(--warm); }
     .wrap { width:min(1180px, calc(100% - 64px)); }
@@ -419,14 +423,15 @@
 
     .prices { padding-block:104px; }
     .prices-grid { align-items:center; }
+    .prices h2 { font-size:48px; }
     .price-table { overflow:hidden; border:1px solid var(--line); border-radius:4px; }
     .price-head { background:#edf1ea; }
     .price-head,.price-row { padding-inline:24px; }
     .price-row strong { color:var(--forest); }
-    .price-notes { gap:8px 30px; }
+    .price-notes { gap:16px 30px; }
 
     .around { padding-block:112px 118px; }
-    .nearby-grid { grid-template-columns:repeat(4,1fr); border-top:1px solid #bec8c1; }
+    .nearby-grid { grid-template-columns:repeat(3,1fr); border-top:1px solid #bec8c1; }
     .nearby-item { padding-top:30px; }
     .tennis-note { margin:18px 0 0; padding-top:14px; border-top:1px solid #bec8c1; color:#586760; font-size:13px; }
     .tennis-note strong { color:var(--coral); }
@@ -447,8 +452,8 @@
     .contact { background:var(--forest); }
     .contact-details { gap:18px 28px; }
     .contact-details a { font-weight:700; }
-    .contact-actions .button-light { border-color:rgba(255,255,255,.5); color:var(--white); }
-    .contact-actions .button-light:hover { color:var(--ink); }
+    .contact-actions .button-light { border-color:rgba(255,255,255,.5); color:var(--white); background:transparent; }
+    .contact-actions .button-light:hover { color:var(--ink); background:var(--white); }
 
     @media (max-width:800px) {
       .wrap { width:calc(100% - 40px); }
@@ -472,19 +477,22 @@
       .excursion-grid { grid-template-columns:1fr 1fr; }
       .room-card-image { height:250px; }
       .prices-grid { gap:32px; }
+      .price-notes { grid-template-columns:1fr; }
     }
     @media (max-width:480px) {
       .wrap { width:calc(100% - 32px); }
       .hero { min-height:560px; }
       .hero-content { padding-block:142px 44px; }
-      h1 { font-size:54px; line-height:.92; }
+      h1 { font-size:44px; line-height:.92; }
       .hero-lede { max-width:310px; }
       .hero-actions { align-items:flex-start; }
       .hero-actions .button { width:auto; max-width:none; }
       h2 { font-size:40px; }
+      .prices h2 { font-size:40px; }
       .room-card-image { height:220px; }
       .room-card-content { padding:24px 22px 28px; }
-      .price-head,.price-row { padding-inline:12px; }
+      .price-head,.price-row { grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,.65fr)); column-gap:8px; padding-inline:12px; }
+      .price-head { padding-block:10px; }
       .price-row strong { font-size:20px; }
       .price-notes { display:grid; }
       .location-grid { gap:26px; }
@@ -516,15 +524,15 @@
 
   <main>
     <section class="hero" id="start" aria-labelledby="hero-title">
-      <img class="hero-photo" src="https://www.schlafplaetzle.de/img/picture1_large.jpg" alt="Blick in ein Zimmer des Schlafplätzle" fetchpriority="high">
+      <img class="hero-photo" src="bilder/sitzplatz-im-freien.jpg" alt="Sitzplatz mit Tisch und zwei Stühlen im Freien" fetchpriority="high">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap hero-content">
         <p class="eyebrow">Fremdenzimmer · Karlstadt am Main</p>
         <h1 id="hero-title">Schlafplätzle</h1>
         <p class="hero-lede">Ruhig wohnen. Mitten in der Karlstadter Altstadt.</p>
         <div class="hero-actions">
-          <a class="button" href="#zimmer">Zimmer entdecken</a>
-          <a class="button button-light" href="#umgebung">Lage ansehen</a>
+          <a class="button" href="#kontakt">Direkt anfragen</a>
+          <a class="button button-light" href="#zimmer">Zimmer entdecken</a>
         </div>
       </div>
     </section>
@@ -556,23 +564,29 @@
         <h2 id="rooms-title">Zwei ruhige Zimmer im Erdgeschoss.</h2>
         <div class="room-cards">
           <article class="room-card">
-            <img class="room-card-image" src="https://www.schlafplaetzle.de/img/picture2_large.jpg" alt="Zimmeransicht des Schlafplätzle" loading="lazy">
+            <img class="room-card-image" src="bilder/schlafzimmer-nord.jpg" alt="Doppelbett im Zimmer Nord" loading="lazy">
             <div class="room-card-content">
               <p class="room-direction">Nordseite</p>
               <h3>Zimmer Nord</h3>
-              <p>Ein ruhiges Zimmer in der Altstadtlage mit TV und Geschirr. Wasserkocher und Mikro/Backkombination sind vorhanden.</p>
+              <p>Auf der Nordseite im Erdgeschoss erwartet Sie ein Zimmer mit einem Doppelbett aus Holz. TV, Geschirr, Wasserkocher und eine Mikrowellen-Backofen-Kombination sind vorhanden.</p>
             </div>
           </article>
           <article class="room-card">
-            <img class="room-card-image" src="https://www.schlafplaetzle.de/img/picture3_large.jpg" alt="Weitere Zimmeransicht des Schlafplätzle" loading="lazy">
+            <img class="room-card-image" src="bilder/schlafzimmer-ost.jpg" alt="Doppelbett im Zimmer Ost" loading="lazy">
             <div class="room-card-content">
               <p class="room-direction">Ostseite</p>
               <h3>Zimmer Ost</h3>
-              <p>Ein ruhiges Zimmer in der Altstadtlage mit TV und Geschirr. Wasserkocher und Mikro/Backkombination sind vorhanden.</p>
+              <p>Das zur Ostseite gelegene Zimmer im Erdgeschoss ist hell eingerichtet und bietet ein Doppelbett sowie einen Tisch. Auch hier stehen TV, Geschirr, Wasserkocher und eine Mikrowellen-Backofen-Kombination bereit.</p>
             </div>
           </article>
         </div>
-        <p class="room-note">Gemeinsames Bad oder auf Wunsch separat möglich.</p>
+        <p class="room-note"><strong>Bad:</strong> Die Zimmer nutzen in der Regel ein gemeinsames Bad. Auf Wunsch ist ein separates Bad möglich. Bitte sprechen Sie uns bei Ihrer Anfrage darauf an.</p>
+        <h3 class="photo-heading">Einblicke ins Schlafplätzle</h3>
+        <div class="photo-grid">
+          <img class="photo-portrait" src="bilder/hausansicht.jpg" alt="Außenansicht des Schlafplätzle in der Altstadt" loading="lazy">
+          <img src="bilder/badezimmer-gesamtansicht.jpg" alt="Badezimmer mit Waschbecken, Dusche und WC" loading="lazy">
+          <img src="bilder/schluesselanhaenger.jpg" alt="Schlüsselanhänger mit Schlafplätzle-Schriftzug" loading="lazy">
+        </div>
       </div>
     </section>
 
@@ -583,7 +597,7 @@
           <h2 id="prices-title">Transparente Preise pro Nacht.</h2>
         </div>
         <div class="price-table">
-          <div class="price-head"><span>Zeitraum</span><span>Einzelzimmer</span><span>Doppelzimmer</span></div>
+          <div class="price-head"><span>Zeitraum</span><span>Einzel<wbr>zimmer</span><span>Doppel<wbr>zimmer</span></div>
           <div class="price-row"><span>01. Jan. – 31. März</span><strong>70 €</strong><strong>80 €</strong></div>
           <div class="price-row"><span>01. April – 30. Sept.</span><strong>75 €</strong><strong>90 €</strong></div>
           <div class="price-row"><span>01. Okt. – 31. Dez.</span><strong>70 €</strong><strong>80 €</strong></div>
@@ -608,11 +622,6 @@
             <span class="nearby-number">5 Min.</span>
             <h3>Freibad am Main</h3>
             <p>Im Sommer sind Sie in fünf Minuten zu Fuß im Freibad. Danach gibt es dort etwas zu essen und zu trinken.</p>
-          </article>
-          <article class="nearby-item">
-            <span class="nearby-number">2 Min.</span>
-            <h3>Fahrradverleih</h3>
-            <p>Räder und E-Bikes können Sie ganz in der Nähe leihen.</p>
           </article>
           <article class="nearby-item">
             <span class="nearby-number">Direkt</span>
@@ -685,8 +694,8 @@
           </div>
         </div>
         <div class="contact-actions">
-          <a class="button" href="mailto:susanne.lippert@gmx.de?subject=Anfrage%20Schlafplätzle">E-Mail schreiben</a>
-          <a class="button button-light" href="https://www.booking.com/hotel/de/schlafplatzle.de.html" target="_blank" rel="noopener">Verfügbarkeit prüfen</a>
+          <a class="button" href="mailto:susanne.lippert@gmx.de?subject=Anfrage%20Schlafpl%C3%A4tzle">Direkt per E-Mail anfragen</a>
+          <a class="button button-light" href="https://www.booking.com/hotel/de/schlafplatzle.de.html" target="_blank" rel="noopener">Über Booking.com buchen</a>
         </div>
       </div>
     </section>

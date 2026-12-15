@@ -15,25 +15,24 @@ Noch zu klären:
 - Buchungsweg und Buchungsbedingungen
 - Kontaktdaten
 - Anreise- und Parkinformationen
+- Check-in-Zeiten und fehlende Rezeption
+- Kostenloser Bahnhof-Abholservice, WLAN und Fahrradstellplatz
+- Aktuelle Portalbewertungen mit Bewertungsanzahl und Abrufdatum
 
 ## Offen: Rechtliche Angaben und Datenschutz prüfen
 
 Für Impressum und Datenschutzerklärung liegen noch nicht alle rechtlich relevanten Angaben vor.
 
 Noch zu klären:
-- Vollständige Anschrift des Anbieters
-- Vollständiger Name des verantwortlichen Betreibers
 - Vertretungsberechtigte Person, falls gewünscht oder rechtlich erforderlich
-- Umsatzsteuerstatus und gegebenenfalls Umsatzsteuer-Identifikationsnummer
-- Handelsregistereintrag und Registerdaten, soweit vorhanden
+- Umsatzsteuerstatus
 - Zuständige Aufsichtsbehörde für den Gewerbebetrieb
 - Angaben zu einem Berufsrecht oder erforderlichen Zulassungen
 - Hostinganbieter und dessen Serverstandort
 - Verarbeitungszwecke und Empfänger der Serverzugriffsdaten
-- Aktuelle Datenschutzhinweise für eingebettete OpenStreetMap-Karte
+- Aktuelle Datenschutzhinweise und Zulässigkeit des direkten Ladens der eingebetteten OpenStreetMap-Karte prüfen
 - Datenschutzhinweise für Google Maps und Booking.com
 - Einsatz von Cookies, Tracking oder Analysewerkzeugen
 - Verantwortlicher für Anfragen per E-Mail und Telefon
-- Geeigneter Ansprechpartner für Datenschutzanfragen
 - Löschfristen für Buchungs- und Kontaktanfragen
 - Aktualisierte Datenschutzerklärung nach Auswahl des Hosting- und Tracking-Anbieters
